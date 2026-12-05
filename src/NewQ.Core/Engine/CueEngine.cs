@@ -236,6 +236,7 @@ public sealed class CueEngine
         _running.Add(rc);
         cue.ErrorMessage = null;
         cue.Clipped = false;
+        RefreshGroupError(cue);
 
         if (cue.PreWait > 0)
         {
@@ -622,12 +623,19 @@ public sealed class CueEngine
         RefreshState(rc.Cue);
         RunningChanged?.Invoke(this, EventArgs.Empty);
 
-        if (!rc.FollowFired && ShowSequence.Follows(Workspace.Cues, rc.Cue) && !rc.StoppedManually && NextCue(rc.Cue) is Cue next)
+        if (!rc.FollowFired && ShowSequence.Follows(Workspace.Cues, rc.Cue) && !rc.StoppedManually && NextCue(rc.Cue) is Cue next
+            && !AlreadyFiredBy(rc.Group, next))
             ScheduleFollow(next, TimeSpan.FromSeconds(ShowSequence.FollowDelay(rc.Cue)), rc);
         else if (_running.Count == 0 && Playhead is null && Workspace.ShowEnd is ShowMarkerCue end)
             SetPlayhead(end); // everything is over: the playhead waits on --SHOW END--
         if (rc.Parent is RunningCue parent) CheckGroupDone(parent); // after its follow: the next cue keeps the group on
     }
+
+    /// <summary>
+    /// The same GO already started this cue and it is still running: e.g. the last cue of a group followed out of it,
+    /// so the group's own follow has nothing left to start.
+    /// </summary>
+    private bool AlreadyFiredBy(int group, Cue cue) => _running.Any(r => r.Group == group && ReferenceEquals(r.Cue, cue) && !r.IsFinished);
 
     /// <summary>
     /// A cue that stays running after its action (a video holding its last frame, as QLab's Hold at end): the follow
@@ -760,7 +768,18 @@ public sealed class CueEngine
     {
         cue.ErrorMessage = message;
         if (!_running.Any(r => ReferenceEquals(r.Cue, cue))) cue.RunState = CueRunState.Error;
+        RefreshGroupError(cue);
         Log?.Invoke(this, new EngineLogEventArgs(EngineLogLevel.Error, $"Cue {cue.Number} ({cue.TypeName}): {message}"));
+    }
+
+    /// <summary>A group is in error while one of its cues is: it shows the first cue's error.</summary>
+    private void RefreshGroupError(Cue cue)
+    {
+        if (CueList.ParentOf(Workspace.Cues, cue) is not GroupCue group) return;
+        var failed = CueList.ChildrenOf(Workspace.Cues, group).FirstOrDefault(c => c.ErrorMessage is not null);
+        group.ErrorMessage = failed is null ? null : $"Cue {failed.Number}: {failed.ErrorMessage}";
+        if (!_running.Any(r => ReferenceEquals(r.Cue, group)))
+            group.RunState = group.ErrorMessage is null ? CueRunState.Idle : CueRunState.Error;
     }
 
     private void Info(string message) => Log?.Invoke(this, new EngineLogEventArgs(EngineLogLevel.Info, message));

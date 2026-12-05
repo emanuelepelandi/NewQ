@@ -6,8 +6,8 @@ namespace NewQ.Core.Engine;
 /// The rules of the sequence, shared by the engine, the preloads and the timeline: a GO fires the playhead cue;
 /// a follow (wait or auto) fires the next cue in the list when the cue ends; a Start link fires its target when the
 /// cue starts. After a GO the playhead goes past every cue right below that the GO already covers.
-/// Groups: a GO on a group fires its first cue (the others through their follows, which never leave the group); the
-/// group's own follow fires the cue after the group when that chain ends.
+/// Groups: a GO on a group fires its first cue (the others through their follows; the follow of its last cue fires
+/// the cue after the group); the group's own follow fires the cue after the group when that chain ends.
 /// </summary>
 public static class ShowSequence
 {
@@ -94,20 +94,14 @@ public static class ShowSequence
 
     /// <summary>
     /// The cue a follow fires: the next row; after a group, the row after its cues; after the last cue of a group,
-    /// nothing (follows don't leave a group: the group's own follow goes on).
+    /// the row after the group (the follow leaves the group).
     /// </summary>
     public static Cue? NextInList(IReadOnlyList<Cue> cues, Cue cue)
     {
         var index = IndexOf(cues, cue);
         if (index < 0) return null;
-        if (cue is GroupCue group)
-        {
-            var after = index + CueList.BlockLength(cues, group);
-            return after < cues.Count ? cues[after] : null;
-        }
-        var next = index + 1 < cues.Count ? cues[index + 1] : null;
-        if (CueList.ParentOf(cues, cue) is GroupCue parent && next?.GroupId != parent.Id) return null;
-        return next;
+        var after = index + (cue is GroupCue group ? CueList.BlockLength(cues, group) : 1);
+        return after < cues.Count ? cues[after] : null;
     }
 
     private static int IndexOf(IReadOnlyList<Cue> cues, Cue cue)

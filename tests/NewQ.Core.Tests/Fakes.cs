@@ -81,6 +81,9 @@ internal sealed class FakePlayer : ICuePlayer
     public IEnumerable<string> StartedNumbers => Started.Select(h => h.Cue.Number);
     public bool ThrowOnStart { get; set; }
 
+    /// <summary>Cues (by number) whose start fails.</summary>
+    public HashSet<string> FailNumbers { get; } = new();
+
     /// <summary>A loop: the handles started from now on report no length and this pass length.</summary>
     public TimeSpan? LoopLength { get; set; }
 
@@ -88,7 +91,7 @@ internal sealed class FakePlayer : ICuePlayer
 
     public IActiveCue Start(Cue cue, CueContext context)
     {
-        if (ThrowOnStart) throw new FileNotFoundException("file mancante");
+        if (ThrowOnStart || FailNumbers.Contains(cue.Number)) throw new FileNotFoundException("file mancante");
         var handle = new Handle { Cue = cue, Context = context, LoopLength = LoopLength };
         if (LoopLength is not null) handle.Duration = null;
         Started.Add(handle);

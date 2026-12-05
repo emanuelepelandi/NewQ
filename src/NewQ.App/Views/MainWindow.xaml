@@ -891,6 +891,11 @@
                                 <DataTrigger Binding="{Binding RunState}" Value="Error">
                                     <Setter Property="Foreground" Value="{StaticResource ErrorBrush}" />
                                 </DataTrigger>
+                                <!-- A failed cue (a group: one of its cues) stays red while it, or its group, still runs. -->
+                                <DataTrigger Binding="{Binding HasError}" Value="True">
+                                    <Setter Property="Foreground" Value="{StaticResource ErrorBrush}" />
+                                    <Setter Property="ToolTip" Value="{Binding ErrorMessage}" />
+                                </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </DataGrid.RowStyle>

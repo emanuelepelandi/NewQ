@@ -54,7 +54,7 @@ public abstract class Cue : ObservableObject
     private static readonly HashSet<string> RuntimeProperties = new()
     {
         nameof(RunState), nameof(Progress), nameof(ElapsedSeconds), nameof(ElapsedText),
-        nameof(RemainingText), nameof(RuntimeDuration), nameof(RuntimeDurationText), nameof(IsPlayhead), nameof(ErrorMessage), nameof(CanSeek), nameof(MeterDb), nameof(Clipped),
+        nameof(RemainingText), nameof(RuntimeDuration), nameof(RuntimeDurationText), nameof(IsPlayhead), nameof(ErrorMessage), nameof(HasError), nameof(CanSeek), nameof(MeterDb), nameof(Clipped),
         nameof(IsFadingOut), nameof(IsHidden), nameof(Frame),
     };
 
@@ -192,7 +192,15 @@ public abstract class Cue : ObservableObject
     [JsonIgnore] public CueRunState RunState { get => _runState; set => SetField(ref _runState, value); }
     [JsonIgnore] public double Progress { get => _progress; set => SetField(ref _progress, value); }
     [JsonIgnore] public bool IsPlayhead { get => _isPlayhead; set => SetField(ref _isPlayhead, value); }
-    [JsonIgnore] public string? ErrorMessage { get => _errorMessage; set => SetField(ref _errorMessage, value); }
+    [JsonIgnore]
+    public string? ErrorMessage
+    {
+        get => _errorMessage;
+        set { if (SetField(ref _errorMessage, value)) OnPropertyChanged(nameof(HasError)); }
+    }
+
+    /// <summary>The last firing failed (for a group: one of its cues); shown in red even while it runs.</summary>
+    [JsonIgnore] public bool HasError => _errorMessage is not null;
 
     /// <summary>True while the cue runs (paused or not) and its timeline can be scrubbed (not locked).</summary>
     [JsonIgnore] public bool CanSeek { get => _canSeek; set => SetField(ref _canSeek, value); }
