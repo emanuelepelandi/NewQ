@@ -204,3 +204,17 @@ NewQ è uno show control per Windows ispirato a QLab: una lista di cue lanciate 
 ### 2026-11-26 - All follow dei gruppi
 - **Nuovo**: proprietà **All follow** del gruppo (*Nessuno*, *Auto follow*, *Wait follow*): cambiandola, tutte le cue del gruppo prendono quel follow; ognuna resta modificabile a mano.
 - **Cambiato**: i workspace con le vecchie modalità si convertono all'apertura: *In sequenza* diventa All follow = Auto follow; *Tutte insieme* ed *Entra* tengono i follow delle loro cue.
+
+### 2026-12-05 - Correzioni: gruppi, fade, scorciatoie, durata, loop, dispositivi (commit `e10c915`…`8393f82`)
+- **Corretto**: se una cue di un gruppo va in errore, anche il gruppo appare in errore (rosso, anche mentre è in corso) finché la cue non riparte.
+- **Nuovo**: all'apertura di NewQ con un secondo monitor, se nessuna route video usa già un monitor, la route video esce sul monitor dove non c'è NewQ (il secondo, o il primo se NewQ è sul secondo).
+- **Cambiato**: nelle nuove cue Fade anche *Fade opacità* è attivo di default.
+- **Rimosso**: l'opzione *Fade out* dal link delle cue Fade.
+- **Cambiato**: il follow dell'ultima cue di un gruppo fa partire la cue dopo il gruppo (prima si fermava nel gruppo); il follow del gruppo non la fa ripartire.
+- **Nuovo**: Ctrl+1 … Ctrl+9, Ctrl+0 creano dopo la cue selezionata la cue in quella posizione della barra (Audio, Video, Immagine, Cattura, MIDI, Rete, Attesa, Fade, Stop, Nota); Ctrl+G un gruppo. Riassegnabili in *Scorciatoie da tastiera*; menu e tooltip le mostrano.
+- **Corretto**: la colonna *Durata* restava vuota per le cue appena create (la durata del file si leggeva solo riaprendo il workspace); per i video non letti da libVLC usa la durata letta dalle anteprime. Le cue in loop mostrano la durata di un giro con ↻.
+- **Nuovo**: le cue audio e video in loop si scorrono in *In esecuzione*; la barra mostra il giro in corso.
+- **Cambiato**: nelle cue Cattura (sorgente, audio), MIDI (dispositivo) e nelle Impostazioni (uscita MIDI predefinita) il dispositivo si sceglie solo dall'elenco, non si scrive; un dispositivo salvato ma scollegato resta nell'elenco.
+
+### 2026-12-05 - Versione 0.6.0
+- **Cambiato**: versione 0.6.0, note di rilascio in `notes.md`.

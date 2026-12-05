@@ -780,3 +780,26 @@ Stesse condizioni, una dopo l'altra. Stress test: le sezioni sopra (Debug: rifer
 | Thread | inizio 81 - fine 56 |
 | Oggetti GDI / USER | inizio 40 / 77 - fine 40 / 67 |
 | Working set a fine giro, MB | 424 496 490 487 491 509 516 508 515 607 510 476 |
+
+## 2026-12-05 16:26 - go-overlap - correzioni gruppi/fade/shortcut/loop
+
+- Commit: `d2d126d+modifiche` (build: `Debug`) - Macchina: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz | NVIDIA GeForce GTX 1070 | 16 GB | Microsoft Windows 11 Home 22000
+- Parametri: 12 giri x 6 GO, 700 ms tra i GO, 72 video (BearGrylls-contro i castori infernali(PARODIA).mp4, COSTA RICA IN 4K 60fps HDR (ULTRA HD).mp4), anteprima in finestra
+- Esito: processo vivo True, player libVLC rimasti 0, cue in esecuzione rimaste 0
+
+| Misura | Valore |
+|---|---|
+| Comando GO (UIA), ms | media 3.1 - p95 4.6 - max 27.1 (72 GO) |
+| Audio dopo ogni GO (picco) | min 0.19 - media 0.25 - GO muti 0 / 72 |
+| Ritardo thread UI, ms (finestre di 5 s) | p99 peggiore 21.6 - p99 medio 12.1 - max assoluto 58.7 |
+| Rendering timeline, ms | media 3.3 - max 19.8 (9 campioni) |
+| Ricostruzione timeline, ms | media 16.9 - max 28.8 (2) |
+| CPU per giro, % (tutti i core) | media 11.6 - max 14.5 |
+| Working set, MB | inizio 276 - picco 539 - fine 268 |
+| Private bytes, MB | inizio 332 - fine 259 |
+| Memoria gestita, MB (fine) | 16 |
+| GC gen0 / gen2 (totale) | 152 / 114 |
+| Handle | inizio 1356 - fine 1342 |
+| Thread | inizio 81 - fine 56 |
+| Oggetti GDI / USER | inizio 43 / 77 - fine 43 / 68 |
+| Working set a fine giro, MB | 460 488 507 520 513 495 520 532 539 513 519 503 |
