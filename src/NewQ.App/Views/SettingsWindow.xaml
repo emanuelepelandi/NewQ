@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"
         xmlns:setup="clr-namespace:NewQ.App.Views.Setup"
+        xmlns:c="clr-namespace:NewQ.App.Infrastructure"
         ui:WindowHelper.UseModernWindowStyle="True"
         Icon="/Assets/NewQ.ico"
         Title="Impostazioni" Width="1100" Height="780" MinWidth="900" MinHeight="560"
@@ -14,6 +15,7 @@
         <Style TargetType="TextBox" BasedOn="{StaticResource FormTextBox}" />
         <Style TargetType="ComboBox" BasedOn="{StaticResource FormComboBox}" />
         <Style TargetType="CheckBox" BasedOn="{StaticResource FormCheckBox}" />
+        <c:EmptyTextConverter x:Key="EmptyText" />
     </Window.Resources>
 
     <Grid>
@@ -48,7 +50,13 @@
                     <TextBox x:Name="MasterBox" ui:ControlHelper.Header="Volume master (dB)" />
 
                     <TextBlock Text="MIDI" Style="{StaticResource SectionHeader}" />
-                    <ComboBox x:Name="MidiBox" ui:ControlHelper.Header="Uscita MIDI predefinita" IsEditable="True" />
+                    <ComboBox x:Name="MidiBox" ui:ControlHelper.Header="Uscita MIDI predefinita">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource EmptyText}, ConverterParameter='Prima disponibile'}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
 
                     <TextBlock Text="CONTROLLO REMOTO OSC" Style="{StaticResource SectionHeader}" />
                     <UniformGrid Columns="2">

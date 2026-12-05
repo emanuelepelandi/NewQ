@@ -23,6 +23,9 @@
         <c:RouteNameConverter x:Key="RouteName" />
         <c:CheckMarkConverter x:Key="CheckMark" />
         <c:LinkActionsConverter x:Key="LinkActionsFor" />
+        <c:DeviceChoicesConverter x:Key="DeviceChoices" />
+        <c:EmptyTextConverter x:Key="EmptyText" />
+        <c:KeepOnNullConverter x:Key="KeepOnNull" />
         <c:EnumMatchToVisibilityConverter x:Key="EnumMatch" />
         <c:NotEmptyToVisibilityConverter x:Key="NotEmpty" />
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
@@ -266,16 +269,40 @@
         <DataTemplate x:Key="PageLiveSource">
             <WrapPanel>
                 <StackPanel Orientation="Horizontal">
-                    <ComboBox ui:ControlHelper.Header="Sorgente" IsEditable="True"
-                              ItemsSource="{Binding DataContext.VideoCaptureDevices, RelativeSource={RelativeSource AncestorType=Window}}"
-                              Text="{Binding DeviceName, UpdateSourceTrigger=LostFocus}" />
+                    <!-- Devices are picked, never typed. -->
+                    <ComboBox ui:ControlHelper.Header="Sorgente">
+                        <ComboBox.ItemsSource>
+                            <MultiBinding Converter="{StaticResource DeviceChoices}">
+                                <Binding Path="DataContext.VideoCaptureDevices" RelativeSource="{RelativeSource AncestorType=Window}" />
+                                <Binding Path="DeviceName" />
+                            </MultiBinding>
+                        </ComboBox.ItemsSource>
+                        <!-- After the items: the selection always finds its value among them. -->
+                        <ComboBox.SelectedItem>
+                            <Binding Path="DeviceName" Converter="{StaticResource KeepOnNull}" />
+                        </ComboBox.SelectedItem>
+                    </ComboBox>
                     <Button Style="{StaticResource SquareButton}" ctl:ButtonIcon.Glyph="&#xE72C;"
                             VerticalAlignment="Bottom" Margin="0,0,8,12" ToolTip="Aggiorna sorgenti"
                             Command="{Binding DataContext.RefreshDevicesCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
                 </StackPanel>
-                <ComboBox ui:ControlHelper.Header="Audio (vuoto = nessuno)" IsEditable="True"
-                          ItemsSource="{Binding DataContext.AudioCaptureDevices, RelativeSource={RelativeSource AncestorType=Window}}"
-                          Text="{Binding AudioDeviceName, UpdateSourceTrigger=LostFocus}" />
+                <ComboBox ui:ControlHelper.Header="Audio">
+                    <ComboBox.ItemsSource>
+                        <MultiBinding Converter="{StaticResource DeviceChoices}" ConverterParameter="empty">
+                            <Binding Path="DataContext.AudioCaptureDevices" RelativeSource="{RelativeSource AncestorType=Window}" />
+                            <Binding Path="AudioDeviceName" />
+                        </MultiBinding>
+                    </ComboBox.ItemsSource>
+                    <!-- After the items: the selection always finds its value among them. -->
+                    <ComboBox.SelectedItem>
+                        <Binding Path="AudioDeviceName" Converter="{StaticResource KeepOnNull}" />
+                    </ComboBox.SelectedItem>
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource EmptyText}, ConverterParameter=Nessuno}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
                 <TextBox ui:ControlHelper.Header="Risoluzione" Text="{Binding Resolution}"
                          ui:ControlHelper.PlaceholderText="predefinita, es. 1920x1080" />
                 <TextBox ui:ControlHelper.Header="Frame rate (0 = auto)" Text="{Binding FrameRate}" />
@@ -294,9 +321,23 @@
         <DataTemplate x:Key="PageMidi">
             <StackPanel>
                 <WrapPanel>
-                    <ComboBox ui:ControlHelper.Header="Dispositivo (vuoto = predefinito)" IsEditable="True"
-                              ItemsSource="{Binding DataContext.MidiDevices, RelativeSource={RelativeSource AncestorType=Window}}"
-                              Text="{Binding DeviceName, UpdateSourceTrigger=LostFocus}" />
+                    <ComboBox ui:ControlHelper.Header="Dispositivo">
+                        <ComboBox.ItemsSource>
+                            <MultiBinding Converter="{StaticResource DeviceChoices}" ConverterParameter="empty">
+                                <Binding Path="DataContext.MidiDevices" RelativeSource="{RelativeSource AncestorType=Window}" />
+                                <Binding Path="DeviceName" />
+                            </MultiBinding>
+                        </ComboBox.ItemsSource>
+                        <!-- After the items: the selection always finds its value among them. -->
+                        <ComboBox.SelectedItem>
+                            <Binding Path="DeviceName" Converter="{StaticResource KeepOnNull}" />
+                        </ComboBox.SelectedItem>
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource EmptyText}, ConverterParameter=Predefinito}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                     <ComboBox ui:ControlHelper.Header="Messaggio" ItemsSource="{x:Static c:EnumSources.MidiKinds}"
                               SelectedItem="{Binding Kind}" ItemTemplate="{StaticResource EnumItem}" />
                     <TextBox ui:ControlHelper.Header="Canale (1–16)" Text="{Binding Channel}"

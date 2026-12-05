@@ -48,8 +48,9 @@ public partial class SettingsWindow : Window
         SampleRateBox.Text = settings.AsioSampleRate.ToString(CultureInfo.CurrentCulture);
 
         MasterBox.Text = settings.MasterVolumeDb.ToString(CultureInfo.CurrentCulture);
-        MidiBox.ItemsSource = midiDevices;
-        MidiBox.Text = settings.DefaultMidiDevice;
+        // Picked, never typed: "" = the first device available.
+        MidiBox.ItemsSource = DeviceChoices.Of(midiDevices, settings.DefaultMidiDevice, withEmpty: true);
+        MidiBox.SelectedItem = settings.DefaultMidiDevice;
         OscEnabledBox.IsChecked = settings.OscInputEnabled;
         OscPortBox.Text = settings.OscInputPort.ToString(CultureInfo.CurrentCulture);
         WebEnabledBox.IsChecked = settings.WebRemoteEnabled;
@@ -115,7 +116,7 @@ public partial class SettingsWindow : Window
             Result.AsioDriverName = AsioDriverBox.SelectedItem as string;
             Result.AsioSampleRate = ParseInt(SampleRateBox, "Frequenza");
             Result.MasterVolumeDb = Math.Clamp(ParseDouble(MasterBox, "Volume master"), Decibels.Floor, 12);
-            Result.DefaultMidiDevice = MidiBox.Text.Trim();
+            Result.DefaultMidiDevice = MidiBox.SelectedItem as string ?? "";
             Result.OscInputEnabled = OscEnabledBox.IsChecked == true;
             Result.OscInputPort = Math.Clamp(ParseInt(OscPortBox, "Porta OSC"), 1, 65535);
             Result.WebRemoteEnabled = WebEnabledBox.IsChecked == true;

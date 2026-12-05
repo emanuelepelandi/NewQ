@@ -136,6 +136,56 @@ public sealed class CheckMarkConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
 
+/// <summary>
+/// The choices of a device picker (pick only, never typed): "" first when it means something (none, default), the
+/// connected devices, and the current value if it isn't connected now, so it isn't lost (Show Check flags it).
+/// </summary>
+public static class DeviceChoices
+{
+    public static List<string> Of(IEnumerable<string>? devices, string? current, bool withEmpty)
+    {
+        var list = new List<string>();
+        if (withEmpty) list.Add("");
+        if (devices is not null)
+            foreach (var device in devices)
+                if (!list.Contains(device)) list.Add(device);
+        if (!string.IsNullOrEmpty(current) && !list.Contains(current)) list.Add(current);
+        return list;
+    }
+}
+
+/// <summary>Values: the connected devices, the current value. Parameter "empty": "" is a choice too.</summary>
+public sealed class DeviceChoicesConverter : IMultiValueConverter
+{
+    public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        => DeviceChoices.Of(values.Length > 0 ? values[0] as IEnumerable<string> : null,
+                            values.Length > 1 ? values[1] as string : null, parameter as string == "empty");
+
+    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}
+
+/// <summary>
+/// For the selection of a pick-only list: the list clears its selection when its items change (another cue, devices
+/// refreshed); that null never reaches the cue, which keeps its value.
+/// </summary>
+public sealed class KeepOnNullConverter : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object parameter, CultureInfo culture) => value;
+
+    public object? ConvertBack(object? value, Type targetType, object parameter, CultureInfo culture)
+        => value ?? Binding.DoNothing;
+}
+
+/// <summary>An empty text shown as the parameter ("Nessuno", "Predefinito").</summary>
+public sealed class EmptyTextConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        => value is string { Length: > 0 } text ? text : parameter as string ?? "";
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+}
+
 /// <summary>The link actions a cue offers (bind to the cue): a Fade cue has no "Fade out".</summary>
 public sealed class LinkActionsConverter : IValueConverter
 {
