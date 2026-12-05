@@ -956,6 +956,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         var (index, groupId) = CueList.InsertionAfter(Workspace.Cues, SelectedCue, cue is GroupCue);
         cue.GroupId = cue is GroupCue ? null : groupId;
         Workspace.Cues.Insert(Workspace.ClampToProgram(index), cue); // after START, before END
+        ProbeDuration(cue); // its file was set before it joined the list: no FilePath change was seen
         SelectedCue = cue;
         if (checkRoutes) WarnMissingRoutes(new[] { cue });
     }
@@ -1014,10 +1015,9 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         if (SelectedCue is not Cue cue || cue.IsShowMarker) return;
         var copy = WorkspaceSerializer.CloneCue(cue);
         copy.Number = Workspace.NextCueNumber();
-        ProbeDuration(copy);
         if (cue is not GroupCue group)
         {
-            AddCue(copy);
+            AddCue(copy); // probes its length
             return;
         }
         // A group is copied with its cues, right after the original group.
@@ -1291,6 +1291,11 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 
     private void RebuildTimeline()
     {
+        // Videos libVLC couldn't probe: the length the previews read, so the Duration column shows it too.
+        foreach (var video in Workspace.Cues.OfType<VideoCue>())
+            if (video.MediaDuration is null && !string.IsNullOrWhiteSpace(video.FilePath)
+                && Thumbnails.VideoLength(Workspace.ResolvePath(video.FilePath)) is double total)
+                video.MediaDuration = total;
         // Lengths of the groups that play as one, for the list's Duration column (and the timeline).
         foreach (var group in Workspace.Cues.OfType<GroupCue>())
             group.ChildrenDuration = CueList.GroupLength(Workspace.Cues, group, LengthOf);
