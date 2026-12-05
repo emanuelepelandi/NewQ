@@ -30,6 +30,9 @@ public interface IActiveCue
     /// <summary>Total length, or null if indefinite (loops, held images...).</summary>
     TimeSpan? Duration { get; }
 
+    /// <summary>A loop: the length of one pass (its progress and scrubbing go round it); null otherwise.</summary>
+    TimeSpan? LoopLength => null;
+
     void Pause();
     void Resume();
 

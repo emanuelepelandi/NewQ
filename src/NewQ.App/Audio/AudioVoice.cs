@@ -61,6 +61,7 @@ internal sealed class AudioVoice : ISampleProvider, IDisposable
 
     public TimeSpan Elapsed => _reader.Elapsed;
     public TimeSpan? Duration => _reader.Duration;
+    public TimeSpan? LoopLength => _reader.LoopLength;
 
     /// <summary>
     /// Moves the playback position. If the automatic end fade-out had already started and we move back

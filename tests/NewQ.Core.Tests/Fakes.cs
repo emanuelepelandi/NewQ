@@ -59,8 +59,9 @@ internal sealed class FakePlayer : ICuePlayer
     {
         public required Cue Cue { get; init; }
         public required CueContext Context { get; init; }
-        public TimeSpan Elapsed => TimeSpan.Zero;
+        public TimeSpan Elapsed { get; set; } = TimeSpan.Zero;
         public TimeSpan? Duration { get; set; } = TimeSpan.FromSeconds(10);
+        public TimeSpan? LoopLength { get; init; }
         public bool Paused { get; private set; }
         public bool CanSeek => true;
         public TimeSpan? SeekedTo { get; private set; }
@@ -80,12 +81,16 @@ internal sealed class FakePlayer : ICuePlayer
     public IEnumerable<string> StartedNumbers => Started.Select(h => h.Cue.Number);
     public bool ThrowOnStart { get; set; }
 
+    /// <summary>A loop: the handles started from now on report no length and this pass length.</summary>
+    public TimeSpan? LoopLength { get; set; }
+
     public bool CanPlay(Cue cue) => cue is AudioCue or VideoCue or ImageCue or MidiCue or NetworkCue;
 
     public IActiveCue Start(Cue cue, CueContext context)
     {
         if (ThrowOnStart) throw new FileNotFoundException("file mancante");
-        var handle = new Handle { Cue = cue, Context = context };
+        var handle = new Handle { Cue = cue, Context = context, LoopLength = LoopLength };
+        if (LoopLength is not null) handle.Duration = null;
         Started.Add(handle);
         return handle;
     }

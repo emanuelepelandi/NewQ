@@ -356,6 +356,12 @@ public sealed class CueEngine
             {
                 var elapsed = rc.Handle.Elapsed.TotalSeconds;
                 var duration = rc.Handle.Duration?.TotalSeconds;
+                // A loop: the position in the current pass, so its bar can be scrubbed like any other.
+                if (duration is null && rc.Handle.LoopLength is { TotalSeconds: > 0 } loop)
+                {
+                    duration = loop.TotalSeconds;
+                    elapsed %= duration.Value;
+                }
                 rc.Cue.ElapsedSeconds = elapsed;
                 rc.Cue.RuntimeDuration = duration;
                 rc.Cue.Progress = duration is > 0 ? Math.Clamp(elapsed / duration.Value, 0, 1) : 0;
@@ -370,7 +376,7 @@ public sealed class CueEngine
         var can = false;
         if (_allowSeek)
             foreach (var r in _running)
-                if (ReferenceEquals(r.Cue, cue) && r.Handle is { CanSeek: true } h && h.Duration is not null) { can = true; break; }
+                if (ReferenceEquals(r.Cue, cue) && r.Handle is { CanSeek: true } h && (h.Duration ?? h.LoopLength) is not null) { can = true; break; }
         cue.CanSeek = can;
     }
 

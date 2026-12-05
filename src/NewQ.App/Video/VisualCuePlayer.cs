@@ -243,6 +243,7 @@ internal abstract class VisualLayer : IActiveCue
     public abstract void Pause();
     public abstract void Resume();
 
+    public virtual TimeSpan? LoopLength => null;
     public virtual bool CanSeek => false;
     public virtual void Seek(TimeSpan position) { }
 
@@ -413,7 +414,10 @@ internal sealed class VideoLayer : VisualLayer
         if (_heldAt is null) _prepared.Player.SetPause(false);
     }
 
-    public override bool CanSeek => !_cue.Loop && _heldAt is null && RegionEnd > _startMs;
+    /// <summary>One pass of a looping video: its bar goes round and can be scrubbed.</summary>
+    public override TimeSpan? LoopLength => _cue.Loop && RegionEnd > _startMs ? TimeSpan.FromMilliseconds(RegionEnd - _startMs) : null;
+
+    public override bool CanSeek => _heldAt is null && RegionEnd > _startMs;
 
     /// <summary>Moves to a time relative to the start point.</summary>
     public override void Seek(TimeSpan position)

@@ -75,6 +75,9 @@ public sealed class AudioCue : MediaCue, ITrimmedMedia
 
     public override double? Duration
         => Loop || MediaDuration is not double total ? null : MediaTrim.PlayLength(StartTime, EndTime, total);
+
+    public override double? LoopPassLength
+        => Loop && MediaDuration is double total ? MediaTrim.PlayLength(StartTime, EndTime, total) : null;
 }
 
 public enum FitMode { Fit, Fill, Stretch, Original }
@@ -164,6 +167,9 @@ public sealed class VideoCue : VisualCue, ITrimmedMedia
 
     public override double? Duration
         => Loop || MediaDuration is not double total ? null : MediaTrim.PlayLength(StartTime, EndTime, total);
+
+    public override double? LoopPassLength
+        => Loop && MediaDuration is double total ? MediaTrim.PlayLength(StartTime, EndTime, total) : null;
 
     /// <summary>
     /// "Hold on finish" (QLab's Hold at end): at the end of the file the last frame stays on screen and the cue stays

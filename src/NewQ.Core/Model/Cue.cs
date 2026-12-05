@@ -60,7 +60,7 @@ public abstract class Cue : ObservableObject
 
     private static readonly HashSet<string> DerivedProperties = new()
     {
-        nameof(Summary), nameof(DurationText), nameof(ContinueSymbol), nameof(LinkText), nameof(HasLink), nameof(TypeName),
+        nameof(Summary), nameof(DurationText), nameof(LoopPassLength), nameof(ContinueSymbol), nameof(LinkText), nameof(HasLink), nameof(TypeName),
         nameof(ListVolumeDb), nameof(ListOpacity), "HasOwnGo", nameof(IsInGroup),
     };
 
@@ -163,7 +163,12 @@ public abstract class Cue : ObservableObject
     /// <summary>Planned action duration in seconds, when known.</summary>
     [JsonIgnore] public virtual double? Duration => null;
 
-    [JsonIgnore] public string DurationText => Duration is double d ? TimeFormat.Format(d) : "";
+    /// <summary>A looping cue: the length of one pass (its <see cref="Duration"/> is null, it never ends by itself).</summary>
+    [JsonIgnore] public virtual double? LoopPassLength => null;
+
+    [JsonIgnore]
+    public string DurationText => Duration is double d ? TimeFormat.Format(d)
+        : LoopPassLength is double pass ? TimeFormat.Format(pass) + " ↻" : "";
 
     [JsonIgnore]
     public string ContinueSymbol => ContinueMode switch

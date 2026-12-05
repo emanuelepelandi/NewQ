@@ -475,6 +475,7 @@ public sealed class AudioCuePlayer : ICuePlayer
         public Handle(AudioVoice voice) => _voice = voice;
         public TimeSpan Elapsed => _voice.Elapsed;
         public TimeSpan? Duration => _voice.Duration;
+        public TimeSpan? LoopLength => _voice.LoopLength;
         public MeterReading TakePeaks() => _voice.Meter.Take();
         public void Pause() => _voice.Pause();
         public void Resume() => _voice.Resume();

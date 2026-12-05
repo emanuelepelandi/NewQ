@@ -36,7 +36,12 @@ internal sealed class TrimLoopReader : ISampleProvider
     /// <summary>Total played time, including loops.</summary>
     public TimeSpan Elapsed => TimeSpan.FromSeconds((double)System.Threading.Interlocked.Read(ref _samplesRead) / _samplesPerSecond);
 
-    public TimeSpan? Duration => _loop ? null : TimeSpan.FromSeconds((double)(_endByte - _startByte) / _reader.WaveFormat.AverageBytesPerSecond);
+    public TimeSpan? Duration => _loop ? null : RegionLength;
+
+    /// <summary>Length of one pass when looping, otherwise null.</summary>
+    public TimeSpan? LoopLength => _loop ? RegionLength : null;
+
+    private TimeSpan RegionLength => TimeSpan.FromSeconds((double)(_endByte - _startByte) / _reader.WaveFormat.AverageBytesPerSecond);
 
     /// <summary>Time left before the natural end, or null when looping.</summary>
     public TimeSpan? Remaining => _loop ? null : TimeSpan.FromSeconds((double)Math.Max(0, _endByte - _reader.Position) / _reader.WaveFormat.AverageBytesPerSecond);
