@@ -136,11 +136,22 @@ public sealed class CheckMarkConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
 
+/// <summary>The link actions a cue offers (bind to the cue): a Fade cue has no "Fade out".</summary>
+public sealed class LinkActionsConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        => value is FadeCue ? EnumSources.FadeCueLinkActions : EnumSources.LinkActions;
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+}
+
 public static class EnumSources
 {
     // The legacy auto-continue is converted on load: it is never offered.
     public static ContinueMode[] ContinueModes { get; } = { ContinueMode.DoNotContinue, ContinueMode.WaitFollow, ContinueMode.AutoFollow };
     public static Array LinkActions { get; } = Enum.GetValues(typeof(LinkAction));
+    /// <summary>A Fade cue already fades: its link offers no "Fade out".</summary>
+    public static LinkAction[] FadeCueLinkActions { get; } = { LinkAction.None, LinkAction.Start, LinkAction.Stop };
     public static Array FitModes { get; } = Enum.GetValues(typeof(FitMode));
     public static Array MidiKinds { get; } = Enum.GetValues(typeof(MidiMessageKind));
     public static Array MscCommands { get; } = Enum.GetValues(typeof(MscCommand));

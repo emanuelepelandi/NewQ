@@ -365,7 +365,7 @@ public sealed class FadeCue : Cue
     private double _fadeDuration = 3;
     private bool _fadeVolume = true;
     private double _targetVolumeDb = Decibels.Floor;
-    private bool _fadeOpacity;
+    private bool _fadeOpacity = true;
     private double _targetOpacity;
     private bool _stopWhenDone = true;
 

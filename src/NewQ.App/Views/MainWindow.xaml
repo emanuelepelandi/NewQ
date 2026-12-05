@@ -22,6 +22,7 @@
         <c:FormatConverter x:Key="Format" />
         <c:RouteNameConverter x:Key="RouteName" />
         <c:CheckMarkConverter x:Key="CheckMark" />
+        <c:LinkActionsConverter x:Key="LinkActionsFor" />
         <c:EnumMatchToVisibilityConverter x:Key="EnumMatch" />
         <c:NotEmptyToVisibilityConverter x:Key="NotEmpty" />
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
@@ -94,7 +95,7 @@
                 <TextBox ui:ControlHelper.Header="Post-wait (s)" Text="{Binding PostWait}" />
                 <ComboBox ui:ControlHelper.Header="Follow" ItemsSource="{x:Static c:EnumSources.ContinueModes}"
                           SelectedItem="{Binding ContinueMode}" ItemTemplate="{StaticResource EnumItem}" />
-                <ComboBox ui:ControlHelper.Header="Link" ItemsSource="{x:Static c:EnumSources.LinkActions}"
+                <ComboBox ui:ControlHelper.Header="Link" ItemsSource="{Binding Converter={StaticResource LinkActionsFor}}"
                           SelectedItem="{Binding LinkAction}" ItemTemplate="{StaticResource EnumItem}" />
                 <TextBox ui:ControlHelper.Header="Cue (numero)" Text="{Binding LinkTarget}"
                          Visibility="{Binding LinkAction, Converter={StaticResource EnumMatch}, ConverterParameter='Start,Stop,FadeOut'}" />
