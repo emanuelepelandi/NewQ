@@ -7,6 +7,7 @@ public enum ShortcutAction
     New, Open, Save, SaveAs,
     Duplicate, MoveUp, MoveDown, Delete,
     ShowCheck, ToggleSafe, ToggleInspector, ToggleTimeline,
+    NewAudio, NewVideo, NewImage, NewLive, NewMidi, NewNetwork, NewWait, NewFade, NewStop, NewNote, NewGroup,
 }
 
 /// <param name="Group">Section in the editor.</param>
@@ -37,6 +38,18 @@ public sealed class ShortcutMap
         new(ShortcutAction.MoveUp, "Sposta la cue su", "Cue", "Ctrl+Up"),
         new(ShortcutAction.MoveDown, "Sposta la cue giù", "Cue", "Ctrl+Down"),
         new(ShortcutAction.Delete, "Elimina la cue", "Cue", "Delete"),
+        // As in QLab: Ctrl+number creates, after the selected cue, the cue in that place of the toolbar.
+        new(ShortcutAction.NewAudio, "Audio", "Nuova cue", "Ctrl+D1"),
+        new(ShortcutAction.NewVideo, "Video", "Nuova cue", "Ctrl+D2"),
+        new(ShortcutAction.NewImage, "Immagine", "Nuova cue", "Ctrl+D3"),
+        new(ShortcutAction.NewLive, "Cattura", "Nuova cue", "Ctrl+D4"),
+        new(ShortcutAction.NewMidi, "MIDI", "Nuova cue", "Ctrl+D5"),
+        new(ShortcutAction.NewNetwork, "Rete", "Nuova cue", "Ctrl+D6"),
+        new(ShortcutAction.NewWait, "Attesa", "Nuova cue", "Ctrl+D7"),
+        new(ShortcutAction.NewFade, "Fade", "Nuova cue", "Ctrl+D8"),
+        new(ShortcutAction.NewStop, "Stop", "Nuova cue", "Ctrl+D9"),
+        new(ShortcutAction.NewNote, "Nota", "Nuova cue", "Ctrl+D0"),
+        new(ShortcutAction.NewGroup, "Gruppo", "Nuova cue", "Ctrl+G"),
         new(ShortcutAction.ShowCheck, "Show Check", "Strumenti", "Ctrl+K"),
         new(ShortcutAction.ToggleSafe, "Modalità Safe on/off", "Strumenti", "Ctrl+Shift+L"),
         new(ShortcutAction.ToggleInspector, "Mostra / comprimi Proprietà cue", "Visualizza", "Ctrl+I"),

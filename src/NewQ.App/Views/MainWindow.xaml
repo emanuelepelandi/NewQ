@@ -542,17 +542,17 @@
                 <MenuItem Header="_Esci" Click="OnExitClick" />
             </MenuItem>
             <MenuItem Header="_Cue">
-                <MenuItem Header="Nuova cue Audio" Command="{Binding AddCueCommand}" CommandParameter="audio" />
-                <MenuItem Header="Nuova cue Video" Command="{Binding AddCueCommand}" CommandParameter="video" />
-                <MenuItem Header="Nuova cue Immagine" Command="{Binding AddCueCommand}" CommandParameter="image" />
-                <MenuItem Header="Nuova cue Cattura" Command="{Binding AddCueCommand}" CommandParameter="live" />
-                <MenuItem Header="Nuova cue MIDI" Command="{Binding AddCueCommand}" CommandParameter="midi" />
-                <MenuItem Header="Nuova cue Rete (OSC/UDP/TCP)" Command="{Binding AddCueCommand}" CommandParameter="network" />
-                <MenuItem Header="Nuova cue Attesa" Command="{Binding AddCueCommand}" CommandParameter="wait" />
-                <MenuItem Header="Nuova cue Fade" Command="{Binding AddCueCommand}" CommandParameter="fade" />
-                <MenuItem Header="Nuova cue Stop" Command="{Binding AddCueCommand}" CommandParameter="stop" />
-                <MenuItem Header="Nuova cue Nota" Command="{Binding AddCueCommand}" CommandParameter="note" />
-                <MenuItem Header="Nuovo gruppo" Command="{Binding AddCueCommand}" CommandParameter="group" />
+                <MenuItem Header="Nuova cue Audio" InputGestureText="{Binding ShortcutText[NewAudio]}" Command="{Binding AddCueCommand}" CommandParameter="audio" />
+                <MenuItem Header="Nuova cue Video" InputGestureText="{Binding ShortcutText[NewVideo]}" Command="{Binding AddCueCommand}" CommandParameter="video" />
+                <MenuItem Header="Nuova cue Immagine" InputGestureText="{Binding ShortcutText[NewImage]}" Command="{Binding AddCueCommand}" CommandParameter="image" />
+                <MenuItem Header="Nuova cue Cattura" InputGestureText="{Binding ShortcutText[NewLive]}" Command="{Binding AddCueCommand}" CommandParameter="live" />
+                <MenuItem Header="Nuova cue MIDI" InputGestureText="{Binding ShortcutText[NewMidi]}" Command="{Binding AddCueCommand}" CommandParameter="midi" />
+                <MenuItem Header="Nuova cue Rete (OSC/UDP/TCP)" InputGestureText="{Binding ShortcutText[NewNetwork]}" Command="{Binding AddCueCommand}" CommandParameter="network" />
+                <MenuItem Header="Nuova cue Attesa" InputGestureText="{Binding ShortcutText[NewWait]}" Command="{Binding AddCueCommand}" CommandParameter="wait" />
+                <MenuItem Header="Nuova cue Fade" InputGestureText="{Binding ShortcutText[NewFade]}" Command="{Binding AddCueCommand}" CommandParameter="fade" />
+                <MenuItem Header="Nuova cue Stop" InputGestureText="{Binding ShortcutText[NewStop]}" Command="{Binding AddCueCommand}" CommandParameter="stop" />
+                <MenuItem Header="Nuova cue Nota" InputGestureText="{Binding ShortcutText[NewNote]}" Command="{Binding AddCueCommand}" CommandParameter="note" />
+                <MenuItem Header="Nuovo gruppo" InputGestureText="{Binding ShortcutText[NewGroup]}" Command="{Binding AddCueCommand}" CommandParameter="group" />
                 <Separator />
                 <MenuItem Header="Duplica" InputGestureText="{Binding ShortcutText[Duplicate]}" Command="{Binding DuplicateCueCommand}" />
                 <MenuItem Header="Sposta su" InputGestureText="{Binding ShortcutText[MoveUp]}" Command="{Binding MoveUpCommand}" />
@@ -755,27 +755,27 @@
                 </StackPanel>
                 <WrapPanel>
                     <Button Style="{StaticResource ToolButton}" Content="Audio" Command="{Binding AddCueCommand}" CommandParameter="audio"
-                            ctl:ButtonIcon.Glyph="{StaticResource IconAudio}" ToolTip="Nuova cue audio" />
+                            ctl:ButtonIcon.Glyph="{StaticResource IconAudio}" ToolTip="{Binding ShortcutHint[NewAudio], Converter={StaticResource Format}, ConverterParameter='Nuova cue audio ({0})'}" />
                     <Button Style="{StaticResource ToolButton}" Content="Video" Command="{Binding AddCueCommand}" CommandParameter="video"
-                            ctl:ButtonIcon.Glyph="{StaticResource IconVideo}" ToolTip="Nuova cue video" />
+                            ctl:ButtonIcon.Glyph="{StaticResource IconVideo}" ToolTip="{Binding ShortcutHint[NewVideo], Converter={StaticResource Format}, ConverterParameter='Nuova cue video ({0})'}" />
                     <Button Style="{StaticResource ToolButton}" Content="Immagine" Command="{Binding AddCueCommand}" CommandParameter="image"
-                            ctl:ButtonIcon.Glyph="{StaticResource IconImage}" ToolTip="Nuova cue immagine" />
+                            ctl:ButtonIcon.Glyph="{StaticResource IconImage}" ToolTip="{Binding ShortcutHint[NewImage], Converter={StaticResource Format}, ConverterParameter='Nuova cue immagine ({0})'}" />
                     <Button Style="{StaticResource ToolButton}" Content="Cattura" Command="{Binding AddCueCommand}" CommandParameter="live"
-                            ctl:ButtonIcon.Glyph="{StaticResource IconLive}" ToolTip="Nuova cue cattura" />
+                            ctl:ButtonIcon.Glyph="{StaticResource IconLive}" ToolTip="{Binding ShortcutHint[NewLive], Converter={StaticResource Format}, ConverterParameter='Nuova cue cattura ({0})'}" />
                     <Button Style="{StaticResource ToolButton}" Content="MIDI" Command="{Binding AddCueCommand}" CommandParameter="midi"
-                            ctl:ButtonIcon.Glyph="{StaticResource IconMidi}" ToolTip="Nuova cue MIDI" />
+                            ctl:ButtonIcon.Glyph="{StaticResource IconMidi}" ToolTip="{Binding ShortcutHint[NewMidi], Converter={StaticResource Format}, ConverterParameter='Nuova cue MIDI ({0})'}" />
                     <Button Style="{StaticResource ToolButton}" Content="Rete" Command="{Binding AddCueCommand}" CommandParameter="network"
-                            ctl:ButtonIcon.Glyph="{StaticResource IconNetwork}" ToolTip="Nuova cue di rete" />
+                            ctl:ButtonIcon.Glyph="{StaticResource IconNetwork}" ToolTip="{Binding ShortcutHint[NewNetwork], Converter={StaticResource Format}, ConverterParameter='Nuova cue di rete ({0})'}" />
                     <Button Style="{StaticResource ToolButton}" Content="Attesa" Command="{Binding AddCueCommand}" CommandParameter="wait"
-                            ctl:ButtonIcon.Glyph="{StaticResource IconWait}" ToolTip="Nuova cue attesa" />
+                            ctl:ButtonIcon.Glyph="{StaticResource IconWait}" ToolTip="{Binding ShortcutHint[NewWait], Converter={StaticResource Format}, ConverterParameter='Nuova cue attesa ({0})'}" />
                     <Button Style="{StaticResource ToolButton}" Content="Fade" Command="{Binding AddCueCommand}" CommandParameter="fade"
-                            ctl:ButtonIcon.Glyph="{StaticResource IconFade}" ToolTip="Nuova cue fade" />
+                            ctl:ButtonIcon.Glyph="{StaticResource IconFade}" ToolTip="{Binding ShortcutHint[NewFade], Converter={StaticResource Format}, ConverterParameter='Nuova cue fade ({0})'}" />
                     <Button Style="{StaticResource ToolButton}" Content="Stop" Command="{Binding AddCueCommand}" CommandParameter="stop"
-                            ctl:ButtonIcon.Glyph="{StaticResource IconStop}" ToolTip="Nuova cue stop" />
+                            ctl:ButtonIcon.Glyph="{StaticResource IconStop}" ToolTip="{Binding ShortcutHint[NewStop], Converter={StaticResource Format}, ConverterParameter='Nuova cue stop ({0})'}" />
                     <Button Style="{StaticResource ToolButton}" Content="Nota" Command="{Binding AddCueCommand}" CommandParameter="note"
-                            ctl:ButtonIcon.Glyph="{StaticResource IconNote}" ToolTip="Nuova nota (separatore)" />
+                            ctl:ButtonIcon.Glyph="{StaticResource IconNote}" ToolTip="{Binding ShortcutHint[NewNote], Converter={StaticResource Format}, ConverterParameter='Nuova nota ({0})'}" />
                     <Button Style="{StaticResource ToolButton}" Content="Gruppo" Command="{Binding AddCueCommand}" CommandParameter="group"
-                            ctl:ButtonIcon.Glyph="{StaticResource IconGroup}" ToolTip="Nuovo gruppo" />
+                            ctl:ButtonIcon.Glyph="{StaticResource IconGroup}" ToolTip="{Binding ShortcutHint[NewGroup], Converter={StaticResource Format}, ConverterParameter='Nuovo gruppo ({0})'}" />
                     <Rectangle Style="{StaticResource ToolbarDivider}" />
                     <Button Style="{StaticResource ToolButton}" Content="Duplica" Command="{Binding DuplicateCueCommand}"
                             ctl:ButtonIcon.Glyph="{StaticResource IconCopy}" ToolTip="{Binding ShortcutHint[Duplicate], Converter={StaticResource Format}, ConverterParameter='Duplica la cue ({0})'}" />

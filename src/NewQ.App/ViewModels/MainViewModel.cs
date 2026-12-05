@@ -1520,8 +1520,29 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         ShortcutAction.ToggleSafe => ToggleSafeModeCommand,
         ShortcutAction.ToggleInspector => ToggleInspectorCommand,
         ShortcutAction.ToggleTimeline => ToggleTimelineCommand,
+        ShortcutAction.NewAudio => NewCueCommand("audio"),
+        ShortcutAction.NewVideo => NewCueCommand("video"),
+        ShortcutAction.NewImage => NewCueCommand("image"),
+        ShortcutAction.NewLive => NewCueCommand("live"),
+        ShortcutAction.NewMidi => NewCueCommand("midi"),
+        ShortcutAction.NewNetwork => NewCueCommand("network"),
+        ShortcutAction.NewWait => NewCueCommand("wait"),
+        ShortcutAction.NewFade => NewCueCommand("fade"),
+        ShortcutAction.NewStop => NewCueCommand("stop"),
+        ShortcutAction.NewNote => NewCueCommand("note"),
+        ShortcutAction.NewGroup => NewCueCommand("group"),
         _ => throw new ArgumentOutOfRangeException(nameof(action)),
     };
+
+    private readonly Dictionary<string, ICommand> _newCueCommands = new();
+
+    /// <summary>"+ Audio", "+ Video"... as a command without parameter (Ctrl+1, Ctrl+2...): a new cue after the selected one.</summary>
+    private ICommand NewCueCommand(string kind)
+    {
+        if (!_newCueCommands.TryGetValue(kind, out var command))
+            _newCueCommands[kind] = command = new RelayCommand(() => AddCueCommand.Execute(kind), () => AddCueCommand.CanExecute(kind));
+        return command;
+    }
 
     // ------------------------------------------------------------------ live sources, fades
 
