@@ -185,6 +185,21 @@ public sealed class Workspace
         return Math.Clamp(index, first, Math.Max(first, last));
     }
 
+    /// <summary>
+    /// A second monitor at startup: if no video route shows on a monitor yet, the first route without outputs (or a
+    /// new route) gets an output on <paramref name="screenIndex"/>. Routes already on a monitor are left alone.
+    /// True if something changed.
+    /// </summary>
+    public bool EnsureScreenOutput(int screenIndex)
+    {
+        if (screenIndex < 0 || VideoRoutes.Any(r => r.Outputs.Any(o => o.ScreenIndex >= 0))) return false;
+        if (VideoRoutes.FirstOrDefault(r => r.Outputs.Count == 0) is VideoRoute empty)
+            empty.Outputs.Add(new VideoOutput { Name = $"Schermo {screenIndex + 1}", ScreenIndex = screenIndex });
+        else
+            VideoRoutes.Add(CreateVideoRoute(screenIndex));
+        return true;
+    }
+
     public static VideoRoute CreateVideoRoute(int screenIndex)
     {
         var name = screenIndex < 0 ? "Anteprima" : $"Schermo {screenIndex + 1}";

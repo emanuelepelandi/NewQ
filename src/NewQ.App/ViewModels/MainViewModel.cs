@@ -189,12 +189,14 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         RefreshDevices();
         ApplyDeviceSettings();
 
-        var workspace = NewWorkspace();
+        Workspace? workspace = null;
         if (_settings.LastWorkspace is string last && File.Exists(last))
         {
             try { workspace = WorkspaceSerializer.Load(last); }
             catch (Exception ex) { AddLog(EngineLogLevel.Error, $"Impossibile riaprire {last}: {ex.Message}"); }
         }
+        if (workspace is null) workspace = NewWorkspace();
+        else RouteToSecondScreen(workspace); // opening NewQ with a second monitor: video goes there
         LoadWorkspace(workspace);
     }
 
@@ -558,12 +560,35 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 
     // ------------------------------------------------------------------ workspace
 
-    /// <summary>A new workspace: one audio route, one video route without outputs (no window opens).</summary>
-    private static Workspace NewWorkspace()
+    /// <summary>
+    /// A new workspace: one audio route, one video route; with a second monitor the video route shows on it,
+    /// otherwise it has no outputs (no window opens).
+    /// </summary>
+    private Workspace NewWorkspace()
     {
         var workspace = new Workspace();
         workspace.AddDefaultRoutes();
+        RouteToSecondScreen(workspace);
         return workspace;
+    }
+
+    /// <summary>With two or more monitors: video on the one the control window isn't on, if no route uses a monitor.</summary>
+    private void RouteToSecondScreen(Workspace workspace)
+    {
+        if (OutputScreenIndex() is int screen && workspace.EnsureScreenOutput(screen))
+            AddLog(EngineLogLevel.Info, $"Route video su Schermo {screen + 1}.");
+    }
+
+    /// <summary>The first monitor the control window is not on (at startup it opens on the primary one); null with one monitor.</summary>
+    private static int? OutputScreenIndex()
+    {
+        var screens = System.Windows.Forms.Screen.AllScreens;
+        if (screens.Length < 2) return null;
+        var hwnd = Application.Current?.MainWindow is Window main ? new System.Windows.Interop.WindowInteropHelper(main).Handle : IntPtr.Zero;
+        var control = hwnd != IntPtr.Zero ? System.Windows.Forms.Screen.FromHandle(hwnd) : System.Windows.Forms.Screen.PrimaryScreen;
+        for (var i = 0; i < screens.Length; i++)
+            if (screens[i].DeviceName != control?.DeviceName) return i;
+        return null;
     }
 
     private void LoadWorkspace(Workspace workspace)

@@ -8,6 +8,23 @@ namespace NewQ.Core.Tests;
 public class RoutesTests
 {
     [Fact]
+    public void A_second_monitor_gets_the_video_route_unless_a_route_already_uses_a_monitor()
+    {
+        var ws = new Workspace();
+        ws.AddDefaultRoutes();
+        Assert.True(ws.EnsureScreenOutput(1));                 // the empty route shows on monitor 2
+        Assert.Single(ws.VideoRoutes);
+        Assert.Equal(1, ws.VideoRoutes[0].Outputs.Single().ScreenIndex);
+        Assert.False(ws.EnsureScreenOutput(1));                // already on a monitor: nothing more
+
+        var preview = new Workspace();
+        preview.VideoRoutes.Add(Workspace.CreateVideoRoute(VideoOutput.PreviewWindow));
+        Assert.True(preview.EnsureScreenOutput(0));            // a preview only: a route for the monitor is added
+        Assert.Equal(2, preview.VideoRoutes.Count);
+        Assert.Equal(0, preview.VideoRoutes[1].Outputs.Single().ScreenIndex);
+    }
+
+    [Fact]
     public void New_workspace_gets_an_audio_route_and_a_video_route_without_outputs()
     {
         var ws = new Workspace();
